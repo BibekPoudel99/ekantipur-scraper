@@ -64,9 +64,6 @@ def scrape_entertainment(page):
     cards = page.locator("div.category")
     print(f"[debug] Found {cards.count()} article cards")
 
-    # if cards:
-    #     print(f"[debug] First card HTML:\n{cards[0].inner_html()[:500]}\n") #prints raw html of first card (can use this to debug if selectors aren't working)
-
     page_url = page.url
     results = []
 
@@ -76,7 +73,6 @@ def scrape_entertainment(page):
         title = title_el.text_content().strip() if title_el.count() else None
 
         image_url = extract_image_url(card, page_url)
-        # category = extract_category(card)
         author = extract_author(card)
 
         results.append({
@@ -91,11 +87,6 @@ def scrape_entertainment(page):
 
 def scrape_cartoon(page):
     page.goto(f"{BASE_URL}/cartoon")
-    # page.wait_for_selector(
-    #     ".cartoon-wrapper",
-    #     timeout=15_000
-    # )
-
     page_url = page.url
 
     cards = page.locator(".cartoon-wrapper")
@@ -142,7 +133,7 @@ def scrape_cartoon(page):
 
 def main():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        browser = p.chromium.launch(headless=True)
         context = browser.new_context(
             viewport={"width": 1280, "height": 900},
             user_agent=(
